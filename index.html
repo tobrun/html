@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<!--
+  This file is a minimal, fully semantic HTML-only guide.
+  It intentionally contains NO CSS or JavaScript. Every semantic element is
+  annotated with comments explaining what it conveys to browsers, assistive
+  tech, and search engines.
+-->
+<html lang="en">
+  <head>
+    <!--
+      <meta charset> declares the document character encoding.
+      UTF-8 supports most characters and is the de‑facto standard for the web.
+    -->
+    <meta charset="utf-8" />
+
+    <!--
+      <meta name="viewport"> helps with responsive scaling on mobile devices.
+      Even without CSS, this makes text render at a readable size.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!--
+      <title> is used in the browser tab, bookmarks, and search results.
+    -->
+    <title>Semantic HTML – A Guided Walkthrough</title>
+
+    <!--
+      <meta name="description"> is useful for search snippets.
+    -->
+    <meta
+      name="description"
+      content="A single-file, comment‑annotated guide to core semantic HTML elements for students. No CSS. No JavaScript."
+    />
+  </head>
+
+  <!--
+    The <body> contains the actual webpage content and is constructed 
+    with intential html components like <header>, <nav>, <main>, and 
+    <footer>. These components aid keyboard navigation and screen readers.
+  -->
+  <body>
+    <!--
+      <header> is a page‑level banner. It often contains the site title,
+      logo, and primary navigation. There can be one header per sectioning
+      content element, but this is the global header.
+    -->
+    <header>
+      <!--
+        <h1> represents the top-level heading for the entire page. 
+        There should only be one <h1> per webpage, defining the overall 
+        title or topic.
+      -->
+      <h1>Semantic HTML – A Guided Walkthrough</h1>
+
+      <!--
+        <nav> identifies a set of navigation links. The aria‑label describes
+        the purpose of this specific navigation for assistive tech users.
+      -->
+      <nav aria-label="Primary">
+        <ul>
+          <!-- anchor links jump to in‑page landmarks/sections -->
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#structure">Document Structure</a></li>
+          <li><a href="#text">Text Semantics</a></li>
+          <li><a href="#media">Media & Figures</a></li>
+          <li><a href="#lists-tables">Lists & Tables</a></li>
+          <li><a href="#forms">Forms</a></li>
+          <li><a href="#complements">Asides & Complements</a></li>
+          <li><a href="#extras">Interactive Basics</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!--
+      <main> contains the unique content of the page. There should be only
+      one <main> per page and it must not be a descendant of <header>, <nav>,
+      <article>, <aside>, <footer>, or <section>.
+    -->
+    <main id="introduction">
+      <!--
+        <article> represents a self‑contained, reusable composition that
+        could stand on its own (e.g., blog post, forum thread, doc entry).
+      -->
+      <article>
+        <header>
+          <!--
+            Headings create an outline. Use a single <h1> for the page title,
+            then descend with <h2>, <h3>, ... inside sections/articles.
+          -->
+          <h2>Why Semantic HTML?</h2>
+          <!--
+            <p> for paragraphs of text. Avoid using <br> for spacing.
+          -->
+          <p>
+            Semantic elements add meaning and structure so humans and machines
+            can understand your content. They improve accessibility, SEO, and
+            maintainability—even without CSS.
+          </p>
+          <!--
+            <time> conveys a machine‑readable date/time.
+            The datetime attribute supports ISO 8601.
+          -->
+          <p>Last updated <time datetime="2025-10-05">5 October 2025</time>.</p>
+        </header>
+
+        <!--
+          <section> groups related content within an article or page.
+          It should generally have a heading.
+        -->
+        <section id="structure">
+          <h3>Document Structure</h3>
+          <p>
+            A typical page uses <code>&lt;header&gt;</code>,
+            <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, and
+            <code>&lt;footer&gt;</code> as landmarks. Within
+            <code>&lt;main&gt;</code>, divide content using
+            <code>&lt;article&gt;</code> and <code>&lt;section&gt;</code>.
+          </p>
+        </section>
+
+        <section id="text">
+          <h3>Text Semantics</h3>
+          <!-- Inline semantics improve meaning for specific phrases. -->
+          <p>
+            Use <em>&lt;em&gt;</em> for stress emphasis and
+            <strong>&lt;strong&gt;</strong> for strong importance.
+            <mark>Highlight key terms</mark> with <code>&lt;mark&gt;</code>.
+            Define terms with <dfn>definition</dfn> and expand abbreviations
+            like <abbr title="HyperText Markup Language">HTML</abbr>.
+          </p>
+          <!--
+            <blockquote> for quoted sections. Optional <cite> identifies source.
+          -->
+          <blockquote cite="https://www.w3.org/TR/html/">
+            "Meaningful markup helps machines help people."
+          </blockquote>
+          <p>Source: <cite>W3C HTML Standard (paraphrased)</cite></p>
+          <!--
+            <pre> preserves whitespace; <code> denotes code fragments; <kbd> is
+            for user input; <samp> shows sample output.
+          -->
+          <pre><code>npm init
+node app.js</code></pre>
+          <p>
+            Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save. Output might be
+            <samp>Server started</samp>.
+          </p>
+          <!--
+            <address> gives contact information for the nearest article or body.
+          -->
+          <address>
+            Contact author:
+            <a href="mailto:email@example.com">email@example.com</a>
+          </address>
+        </section>
+
+        <section id="media">
+          <h3>Media & Figures</h3>
+          <!--
+            <figure> groups media with an optional <figcaption>.
+            The <img> alt text is required and describes the image if it fails to load
+            or for non‑visual users.
+          -->
+          <figure>
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg"
+              alt="HTML5 official logo as an orange shield with white letters"
+            />
+            <figcaption>HTML5 Logo — example media inside a figure.</figcaption>
+          </figure>
+        </section>
+
+        <section id="lists-tables">
+          <h3>Lists & Tables</h3>
+          <!-- Unordered list for non‑ordered items -->
+          <h4>Unordered List</h4>
+          <ul>
+            <li>Semantic elements</li>
+            <li>Accessibility considerations</li>
+            <li>Maintainable structure</li>
+          </ul>
+
+          <!-- Ordered list for sequences/procedures -->
+          <h4>Ordered List</h4>
+          <ol>
+            <li>Plan content</li>
+            <li>Structure with semantics</li>
+            <li>Style with CSS (later)</li>
+          </ol>
+
+          <!-- Description list for terms and definitions -->
+          <h4>Description List</h4>
+          <dl>
+            <dt>Sectioning</dt>
+            <dd>
+              Creates the document outline (e.g., <code>article</code>,
+              <code>section</code>).
+            </dd>
+            <dt>Phrasing</dt>
+            <dd>
+              Inline semantics (e.g., <code>em</code>, <code>strong</code>,
+              <code>abbr</code>).
+            </dd>
+          </dl>
+
+          <!--
+            Tables should be used for data, not layout. Include a <caption>,
+            use <thead>/<tbody>/<tfoot>, and mark headers with <th scope>.
+          -->
+          <h4>Data Table</h4>
+          <table>
+            <caption>
+              Core Semantic Elements
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Element</th>
+                <th scope="col">Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>&lt;main&gt;</code></td>
+                <td>Primary page content landmark</td>
+              </tr>
+              <tr>
+                <td><code>&lt;nav&gt;</code></td>
+                <td>Navigation block for links</td>
+              </tr>
+              <tr>
+                <td><code>&lt;article&gt;</code></td>
+                <td>Self‑contained composition</td>
+              </tr>
+              <tr>
+                <td><code>&lt;section&gt;</code></td>
+                <td>Thematically related grouping</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2">Remember: use tables only for tabular data.</td>
+              </tr>
+            </tfoot>
+          </table>
+        </section>
+
+        <section id="forms">
+          <h3>Forms</h3>
+          <!--
+            <form> groups interactive controls. <fieldset> and <legend>
+            group related inputs with a caption. <label> associates text with
+            controls (via for/id or by wrapping).
+          -->
+          <form action="#" method="post">
+            <fieldset>
+              <legend>Newsletter Signup</legend>
+
+              <p>
+                <label for="name">Name</label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  required
+                />
+              </p>
+
+              <p>
+                <label for="email">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                />
+              </p>
+
+              <p>
+                <label for="topic">Topic</label>
+                <select id="topic" name="topic">
+                  <option>Semantic HTML</option>
+                  <option>CSS Layout</option>
+                  <option>Accessibility</option>
+                </select>
+              </p>
+
+              <p>
+                <!--
+                  <button> is preferred over <input type="submit"> for semantics.
+                -->
+                <button type="submit">Subscribe</button>
+              </p>
+            </fieldset>
+          </form>
+        </section>
+
+        <section id="complements">
+          <h3>Asides & Complements</h3>
+          <!--
+            <aside> contains content tangentially related to the surrounding
+            content (e.g., tips, pull quotes, glossary). Screen readers may
+            announce it as complementary content.
+          -->
+          <aside>
+            <h4>Tip</h4>
+            <p>
+              Start with semantic HTML, then enhance with CSS and JS. You’ll
+              build stronger, more accessible pages.
+            </p>
+          </aside>
+        </section>
+
+        <section id="extras">
+          <h3>Interactive Basics Without JS</h3>
+          <!--
+            <details> / <summary> provide built‑in disclosure widgets
+            without JavaScript. Great for FAQs.
+          -->
+          <details>
+            <summary>What is the fastest way to improve accessibility?</summary>
+            <p>
+              Use semantic elements correctly and ensure every image has alt
+              text.
+            </p>
+          </details>
+        </section>
+
+        <footer>
+          <!--
+            This <footer> is the article footer (not the page footer). It often
+            contains related links, tags, or metadata.
+          -->
+          <p>
+            Tagged: <a href="#">#html</a>, <a href="#">#semantics</a>,
+            <a href="#">#a11y</a>
+          </p>
+        </footer>
+      </article>
+    </main>
+
+    <!--
+      Page‑level footer: typically contains site‑wide info, copyright,
+      secondary navigation, or contact details.
+    -->
+    <footer>
+      <p>&copy; <time datetime="2025">2025</time> - &#169; Tobrun Van Nuland</p>
+      <p>
+        <!--
+          The rel attribute on links clarifies relationship (e.g., external, noopener).
+        -->
+        <a href="#introduction" rel="nofollow">Back to top</a>
+      </p>
+    </footer>
+  </body>
+</html>
